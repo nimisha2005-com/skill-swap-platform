@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SkillSwap — Homepage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#006064',
+            accent: '#FF7F50'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glow-btn {
+      box-shadow: 0 0 30px rgba(0, 96, 100, 0.5);
+    }
+    .glow-circle {
+      filter: blur(70px);
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#0F172A] via-[#020617] to-[#020617] text-gray-200 min-h-screen overflow-x-hidden">
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 backdrop-blur-lg bg-[#020617]/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent flex items-center justify-center font-bold text-white text-lg">S</div>
+        <span class="text-xl font-semibold">SkillSwap</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a href="homepage.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-homepage">Homepage</a>
+        <a href="home.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-dashboard">Dashboard</a>
+        <a href="browseskills.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-browseskills">Browse Skills</a>
+        <a href="browse.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-browse">Learning Hub</a>
+        <a href="view-requests.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-requests">Requests</a>
+        <a href="profile.html" class="nav-link text-sm font-semibold transition px-3 py-2 rounded-lg" id="nav-profile">Profile</a>
+        <button onclick="logout()" class="px-4 py-2 rounded-lg border border-white/20 hover:bg-white/10 transition">Logout</button>
+      </div>
+    </div>
+    <style>
+          .nav-link {
+            color: #b0bec5;
+          }
+          .nav-link.active, .nav-link[aria-current="page"] {
+            background: #22c55e;
+            color: #fff !important;
+            box-shadow: 0 0 10px rgba(34,197,94,0.15);
+          }
+          .nav-link:hover {
+            color: #22c55e;
+          }
+    </style>
+    <script>
+      // Highlight active nav link based on current page
+      document.addEventListener('DOMContentLoaded', function() {
+        const navMap = {
+          'homepage.html': 'nav-homepage',
+          'home.html': 'nav-dashboard',
+          'browseskills.html': 'nav-browseskills',
+          'browse.html': 'nav-browse',
+          'view-requests.html': 'nav-requests',
+          'profile.html': 'nav-profile'
+        };
+        const page = location.pathname.split('/').pop();
+        const activeId = navMap[page];
+        if (activeId) {
+          const el = document.getElementById(activeId);
+          if (el) {
+            el.classList.add('active');
+            el.setAttribute('aria-current', 'page');
+          }
+        }
+      });
+    </script>
+  </nav>
+  <!-- HERO / INTRO SECTION -->
+  <section class="max-w-5xl mx-auto px-6 py-20 text-center">
+    <div class="mb-10">
+      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-4">
+        Welcome to <span class="text-primary">SkillSwap</span>
+      </h1>
+      <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+        Turn your knowledge into opportunity by learning from others and teaching what you love in a supportive skill-sharing community.
+      </p>
+      <div class="flex justify-center mt-8">
+        <a href="browseskills.html">
+          <button class="px-7 py-3 rounded-xl bg-gradient-to-r from-primary to-accent glow-btn hover:scale-105 transition font-semibold flex items-center justify-center gap-2 text-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/>
+              <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Explore</span>
+          </button>
+        </a>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mt-12">
+      <div class="bg-white/5 rounded-xl p-8 border border-white/10">
+        <h3 class="text-xl font-bold mb-2 text-primary">Find Mentors</h3>
+        <p class="text-gray-400">Browse a diverse pool of mentors and discover new skills to learn.</p>
+      </div>
+      <div class="bg-white/5 rounded-xl p-8 border border-white/10">
+        <h3 class="text-xl font-bold mb-2 text-primary">Share Your Skills</h3>
+        <p class="text-gray-400">Offer your expertise and help others grow while building your own reputation.</p>
+      </div>
+      <div class="bg-white/5 rounded-xl p-8 border border-white/10">
+        <h3 class="text-xl font-bold mb-2 text-primary">Track Progress</h3>
+        <p class="text-gray-400">Manage sessions, requests, and ratings all in one place.</p>
+      </div>
+    </div>
+    <div class="mt-12">
+      <!-- Get Started button removed as requested -->
+    </div>
+  </section>
+  <footer class="border-t border-white/10 py-6 text-center text-gray-500 text-sm">
+    © 2026 SkillSwap
+  </footer>
+  <script>
+    function logout() {
+      // Add your logout logic here
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
